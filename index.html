@@ -3,23 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Runtislers</title>
+  <title>Runtisler — Runtislers</title>
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      background: white;
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; background: #fff; color: #202122; }
+    img.hero { display: block; width: 100%; height: auto; }
+    main {
+      max-width: 860px; margin: 56px auto 80px; padding: 0 28px;
+      font-family: Georgia, "Times New Roman", serif;
     }
-
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
+    h1 {
+      margin: 0 0 8px; font-size: clamp(2.5rem, 7vw, 4.25rem);
+      font-weight: 700; letter-spacing: -0.04em; line-height: 1;
+    }
+    .pronunciation, .plural {
+      color: #54595d; font-family: Arial, Helvetica, sans-serif;
+    }
+    .pronunciation { margin: 0 0 22px; font-size: 1rem; }
+    .part-of-speech {
+      margin: 0 0 8px; font-family: Arial, Helvetica, sans-serif;
+      font-size: 1rem; font-style: italic; font-weight: 700;
+    }
+    .plural { margin: 0 0 24px; font-size: .95rem; }
+    .definition { margin: 0; font-size: 1.35rem; line-height: 1.55; }
+    .definition-number {
+      margin-right: .35em; color: #72777d;
+      font-family: Arial, Helvetica, sans-serif; font-size: .95rem;
+    }
+    hr { height: 1px; margin: 34px 0 24px; border: 0; background: #a2a9b1; }
+    h2 { margin: 0 0 12px; font-family: Arial, Helvetica, sans-serif; font-size: 1.15rem; }
+    .word-history { margin: 0; font-size: 1.1rem; line-height: 1.6; }
+    @media (max-width: 600px) {
+      main { margin-top: 36px; padding: 0 20px; }
+      .definition { font-size: 1.18rem; }
     }
   </style>
 </head>
 <body>
-  <img src="runtislers.png" alt="Runtislers">
+  <img class="hero" src="runtislers.png" alt="Runtislers">
+  <main>
+    <h1>Runtisler</h1>
+    <p class="pronunciation">\\ˈrənt-ˌī-slər\\</p>
+    <p class="part-of-speech">noun</p>
+    <p class="plural"><strong>plural:</strong> Runtislers</p>
+    <p class="definition"><span class="definition-number">1.</span>a smaller-than-standard Rottweiler that spends its time hunting critters on islands.</p>
+    <hr>
+    <h2>Word History</h2>
+    <p class="word-history">A playful <em>portmanteau à trois</em> combining <em>runt</em> + <em>Rottweiler</em> + <em>isle</em>.</p>
+  </main>
 </body>
 </html>
