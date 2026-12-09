@@ -36,7 +36,7 @@ nav {
 }
 
 nav a {
-  color: #477f9a;
+  color: #3d7692;
   text-decoration: none;
   font-size: 1.2rem;
   font-weight: 600;
@@ -45,6 +45,13 @@ nav a {
 nav a:hover {
   color: #202122;
   text-decoration: underline;
+}
+
+nav a[aria-current="page"] {
+  color: #202122;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
 }
 
 nav a:focus-visible {
@@ -98,7 +105,7 @@ h1 {
   border: 2px solid #9bc4d7;
   border-radius: 999px;
   background: #fff;
-  color: #477f9a;
+  color: #3d7692;
   cursor: pointer;
   font-size: 1.65rem;
   font-weight: 400;
@@ -187,7 +194,8 @@ h2 {
   margin-top: 28px;
 }
 
-.gallery figure {
+.gallery figure,
+.hero-figure {
   margin: 0;
 }
 
@@ -198,7 +206,8 @@ h2 {
   border-radius: 4px;
 }
 
-.gallery figcaption {
+.gallery figcaption,
+.hero-figure figcaption {
   margin-top: 8px;
   color: #555;
   font-size: 1rem;
