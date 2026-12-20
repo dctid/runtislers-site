@@ -183,6 +183,10 @@ h2 {
   line-height: 1.6;
 }
 
+.first-known-use-heading {
+  margin-top: 28px;
+}
+
 /* ========================================
    Dog photo galleries
 ======================================== */
