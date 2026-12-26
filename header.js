@@ -10,6 +10,7 @@
         <a href="${root}red-and-goldie/index.html">Red &amp; Goldie</a>
         <a href="${root}zeus/index.html">Zeus</a>
         <a href="${root}henley/index.html">Henley</a>
+        <a href="${root}dear-deer-friends/index.html">Dear Deer Friends</a>
       </nav>
     </header>
   `);
