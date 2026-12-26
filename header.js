@@ -14,4 +14,12 @@
       </nav>
     </header>
   `);
+
+  // Highlight the link for the current page
+  const clean = (url) => url.split(/[?#]/)[0].replace(/index\.html$/, "");
+  script.previousElementSibling.querySelectorAll("a").forEach((link) => {
+    if (clean(link.href) === clean(location.href)) {
+      link.setAttribute("aria-current", "page");
+    }
+  });
 })();
