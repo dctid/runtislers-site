@@ -1,0 +1,16 @@
+(() => {
+  const script = document.currentScript;
+  // Folder this file is in (the site root), so links work from any page
+  const root = new URL(".", script.src).href;
+
+  script.insertAdjacentHTML("beforebegin", `
+    <header>
+      <nav aria-label="Main navigation">
+        <a href="${root}index.html">Home</a>
+        <a href="${root}red-and-goldie/index.html">Red &amp; Goldie</a>
+        <a href="${root}zeus/index.html">Zeus</a>
+        <a href="${root}henley/index.html">Henley</a>
+      </nav>
+    </header>
+  `);
+})();
