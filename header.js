@@ -6,7 +6,7 @@
   script.insertAdjacentHTML("beforebegin", `
     <header>
       <nav aria-label="Main navigation">
-        <a href="${root}index.html">Home</a>
+        <a class="logo-link" href="${root}index.html"><img src="${root}images/logo.png" width="72" height="72" alt="Home"></a>
         <a href="${root}red-and-goldie/index.html">Red &amp; Goldie</a>
         <a href="${root}zeus/index.html">Zeus</a>
         <a href="${root}henley/index.html">Henley</a>

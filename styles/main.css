@@ -42,6 +42,18 @@ nav a {
   font-weight: 600;
 }
 
+.logo-link img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  transition: transform .15s;
+}
+
+.logo-link:hover img,
+.logo-link[aria-current="page"] img {
+  transform: scale(1.08);
+}
+
 nav a:hover {
   color: #202122;
   text-decoration: underline;
@@ -153,6 +165,21 @@ h1 {
   line-height: 1.55;
 }
 
+.example {
+  margin: 6px 0 18px 1.4em;
+  color: #54595d;
+  line-height: 1.5;
+}
+
+.sense-label {
+  color: #72777d;
+  margin-right: .25em;
+}
+
+.word-history + .word-history {
+  margin-top: 12px;
+}
+
 .definition-number {
   margin-right: .35em;
   color: #72777d;
@@ -185,6 +212,11 @@ h2 {
 
 .first-known-use-heading {
   margin-top: 28px;
+}
+
+.definition a,
+.word-history a {
+  color: #3d7692;
 }
 
 /* ========================================
@@ -265,5 +297,43 @@ h2 {
   .gallery {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+}
+
+/* ========================================
+   Logo in the left corner
+======================================== */
+
+header {
+  position: relative;
+}
+
+header nav {
+  padding-left: 112px;
+  padding-right: 112px;
+  min-height: 96px;
+}
+
+.logo-link {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  margin-top: -36px;
+}
+
+/* Small screens: logo gets its own row so it never covers the links */
+@media (max-width: 600px) {
+  header nav {
+    padding: 12px 16px 18px;
+  }
+
+  .logo-link {
+    position: static;
+    margin: 0;
+    flex-basis: 100%;
+  }
+
+  .logo-link img {
+    transform-origin: left center;
   }
 }
