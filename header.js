@@ -6,11 +6,11 @@
   script.insertAdjacentHTML("beforebegin", `
     <header>
       <nav aria-label="Main navigation">
-        <a class="logo-link" href="${root}index.html"><img src="${root}images/logo.png" width="72" height="72" alt="Home"></a>
-        <a href="${root}red-and-goldie/index.html">Red &amp; Goldie</a>
-        <a href="${root}zeus/index.html">Zeus</a>
-        <a href="${root}henley/index.html">Henley</a>
-        <a href="${root}dear-deer-friends/index.html">Dear Deer Friends</a>
+        <a class="logo-link" href="${root}"><img src="${root}images/logo.png" width="72" height="72" alt="Home"></a>
+        <a href="${root}red-and-goldie/">Red &amp; Goldie</a>
+        <a href="${root}zeus/">Zeus</a>
+        <a href="${root}henley/">Henley</a>
+        <a href="${root}dear-deer-friends/">Dear Deer Friends</a>
       </nav>
     </header>
   `);
@@ -24,17 +24,17 @@
   });
 })();
 
-// On a web server, drop "index.html" from links within the site.
-// Opened straight from disk (file://), links are left alone so they still work.
+// Opened straight from disk (file://), add "index.html" to folder links so they
+// work. On a web server the links stay clean.
 (() => {
-  if (location.protocol === "file:") return;
+  if (location.protocol !== "file:") return;
   const root = new URL(".", document.currentScript.src).href;
 
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("a[href]").forEach((link) => {
       const url = new URL(link.href);
-      if (url.href.startsWith(root) && url.pathname.endsWith("/index.html")) {
-        url.pathname = url.pathname.slice(0, -"index.html".length);
+      if (url.href.startsWith(root) && url.pathname.endsWith("/")) {
+        url.pathname += "index.html";
         link.href = url.href;
       }
     });

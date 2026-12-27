@@ -11,7 +11,7 @@ The tracking code is at the bottom of `header.js`, so any page that loads the he
 ## Layout
 
     index.html              Home page (Runtisler definition)
-    header.js               Shared navigation, clean links and analytics
+    header.js               Shared navigation, local links and analytics
     styles/main.css         All styles
     audio/                  Pronunciation MP3s
     images/                 Photos (for example images/dear-deer-friends/)
@@ -39,7 +39,7 @@ Upload the files to the top level of the web server, keeping the folders as they
 4. Add the address to `sitemap.xml`.
 5. To show it in the navigation, add a link in `header.js`.
 
-Write links with `index.html` on the end, such as `../zeus/index.html`, so they work locally. `header.js` removes it on the server.
+Write links to pages as folders, such as `../zeus/`. When you open the files locally, `header.js` adds `index.html` so they still work.
 
 ## Add a deer photo
 
