@@ -85,23 +85,13 @@
     </p>
   </main>
 
+
   <script>
+    const pronunciation = new Audio("../audio/portorgy.mp3");
+
     function speakWord() {
-      if (!("speechSynthesis" in window)) {
-        alert("Sorry, your browser doesn't support speech playback.");
-        return;
-      }
-
-      window.speechSynthesis.cancel();
-
-      const pronunciation =
-        new SpeechSynthesisUtterance("porta jee");
-
-      pronunciation.lang = "en-US";
-      pronunciation.rate = 0.85;
-      pronunciation.pitch = 1.05;
-
-      window.speechSynthesis.speak(pronunciation);
+      pronunciation.currentTime = 0;
+      pronunciation.play();
     }
   </script>
 </body>
