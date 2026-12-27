@@ -23,3 +23,12 @@
     }
   });
 })();
+
+// GoatCounter analytics
+(() => {
+  const counter = document.createElement("script");
+  counter.async = true;
+  counter.src = "https://gc.zgo.at/count.js";
+  counter.dataset.goatcounter = "https://runtislers.goatcounter.com/count";
+  document.head.appendChild(counter);
+})();
