@@ -1,0 +1,86 @@
+// Run from the site folder with:  node --test
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const { pathToFileURL } = require("url");
+
+const root = path.join(__dirname, "..");
+const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
+const pages = ["index.html", "dear-deer-friends/index.html",
+  "portmenage-a-trois/index.html", "portorgy/index.html"];
+const address = (page) => "https://runtislers.com/" + page.replace("index.html", "");
+
+// Every local href/src in a file must point to something that exists
+function checkLinks(file, html, base) {
+  for (const [, ref] of html.matchAll(/(?:href|src)="([^"]+)"|new Audio\("[^"]+"\)/g)) {
+    if (!ref || /^(https?:|\/\/|#|mailto:)/.test(ref)) continue;
+    let target = path.join(root, base, ref.replace("${root}", "./"));
+    if (ref.endsWith("/") || ref === "${root}") target = path.join(target, "index.html");
+    assert.ok(fs.existsSync(target), `${file}: broken link ${ref}`);
+  }
+}
+
+test("navigation links work", () => checkLinks("header.js", read("header.js"), "."));
+
+for (const page of pages) {
+  test(`${page}: links, images and audio exist`, () => {
+    const html = read(page);
+    const base = path.dirname(page);
+    checkLinks(page, html, base);
+    for (const [, ref] of html.matchAll(/new Audio\("([^"]+)"\)/g)) {
+      assert.ok(fs.existsSync(path.join(root, base, ref)), `missing audio ${ref}`);
+    }
+  });
+
+  test(`${page}: header, meta tags and sitemap`, () => {
+    const html = read(page);
+    assert.match(html, /<script src="[./]*header\.js">/);
+    assert.match(html, /<meta name="description" content=".+">/);
+    assert.ok(html.includes(`<link rel="canonical" href="${address(page)}">`), "canonical");
+    assert.ok(read("sitemap.xml").includes(`<loc>${address(page)}</loc>`), "sitemap");
+  });
+}
+
+test("images have descriptions", () => {
+  for (const page of pages) {
+    for (const [img] of read(page).matchAll(/<img\b[^>]*>/g)) {
+      assert.match(img, /alt="[^"]+"/, `${page}: ${img}`);
+    }
+  }
+});
+
+// Run header.js against a stand-in page and return what happens to a folder link
+function linkAfterHeader(pageUrl, scriptUrl) {
+  const link = { href: new URL("zeus/", scriptUrl).href, setAttribute() {} };
+  const ready = [];
+  const script = {
+    src: scriptUrl,
+    insertAdjacentHTML() {},
+    previousElementSibling: { querySelectorAll: () => [] },
+  };
+  vm.runInNewContext(read("header.js"), {
+    URL,
+    location: new URL(pageUrl),
+    document: {
+      currentScript: script,
+      addEventListener: (event, fn) => ready.push(fn),
+      querySelectorAll: () => [link],
+      createElement: () => ({ dataset: {} }),
+      head: { appendChild() {} },
+    },
+  });
+  ready.forEach((fn) => fn());
+  return link.href;
+}
+
+test("local files get index.html added to links", () => {
+  const base = pathToFileURL(root + "/").href;
+  assert.ok(linkAfterHeader(base + "index.html", base + "header.js").endsWith("zeus/index.html"));
+});
+
+test("the live site keeps clean links", () => {
+  const base = "https://runtislers.com/";
+  assert.strictEqual(linkAfterHeader(base, base + "header.js"), base + "zeus/");
+});

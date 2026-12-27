@@ -27,9 +27,17 @@ The tracking code is at the bottom of `header.js`, so any page that loads the he
 
 Open `index.html` in a browser.
 
+## Run the tests
+
+With Node.js 18 or newer, run this from the site folder:
+
+    node --test
+
 ## Publish
 
-Upload the files to the top level of the web server, keeping the folders as they are.
+Push to `main`. GitHub Actions (`.github/workflows/pages.yml`) runs the tests and deploys to GitHub Pages only if they pass.
+
+One-time setup: in the repository, go to Settings → Pages and set Source to "GitHub Actions".
 
 ## Add a page
 
