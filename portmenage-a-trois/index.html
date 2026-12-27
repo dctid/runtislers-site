@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portménage à trois — Runtislers</title>
+  <meta name="description" content="Portménage à trois (noun): a word made up by combining three words.">
+  <link rel="canonical" href="https://runtislers.com/portmenage-a-trois/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portménage à trois">
+  <meta property="og:description" content="Portménage à trois (noun): a word made up by combining three words.">
+  <meta property="og:url" content="https://runtislers.com/portmenage-a-trois/">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../styles/main.css">
+</head>
+
+<body>
+  <script src="../header.js"></script>
+
+  <main>
+    <h1>Portménage à trois</h1>
+
+    <p class="pronunciation">
+      <button
+        class="speak-button"
+        type="button"
+        aria-label="Hear portménage à trois pronounced"
+        title="Hear pronunciation"
+        onclick="speakWord()"
+      >
+        <span>\ˌpȯrt-mā-ˌnäzh-ə-ˈtrwä\</span>
+
+        <svg viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true">
+          <path d="M3 9v6h4l5 4V5L7 9H3z"/>
+          <path
+            d="M16.5 8.5a5 5 0 0 1 0 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M19 5.5a9 9 0 0 1 0 13"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </p>
+
+    <p class="part-of-speech">noun</p>
+
+    <p class="plural">
+      <strong>plural:</strong> portménages à trois
+    </p>
+
+    <p class="definition">
+      <span class="definition-number">1.</span>a word made up by combining
+      three words.
+    </p>
+
+    <hr>
+
+    <h2>Word History</h2>
+
+    <p class="word-history">
+      A <a href="https://www.merriam-webster.com/dictionary/portmanteau"><em>portmanteau</em></a> of <em>portmanteau</em> +
+      <em>ménage à trois</em>.
+    </p>
+
+    <h2 class="first-known-use-heading">First Known Use</h2>
+
+    <p class="word-history">
+      2026 (by us, while building this site)
+    </p>
+    <h2 class="first-known-use-heading">See Also</h2>
+
+    <p class="word-history">
+      <a href="https://www.merriam-webster.com/dictionary/portmanteau">portmanteau</a><br>
+      <a href="../portorgy/index.html">portorgy</a>
+    </p>
+  </main>
+
+  <script>
+    function speakWord() {
+      if (!("speechSynthesis" in window)) {
+        alert("Sorry, your browser doesn't support speech playback.");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+
+      const pronunciation =
+        new SpeechSynthesisUtterance("port may nahzh ah trwah");
+
+      pronunciation.lang = "en-US";
+      pronunciation.rate = 0.85;
+      pronunciation.pitch = 1.05;
+
+      window.speechSynthesis.speak(pronunciation);
+    }
+  </script>
+</body>
+</html>
