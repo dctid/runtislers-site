@@ -24,6 +24,23 @@
   });
 })();
 
+// On a web server, drop "index.html" from links within the site.
+// Opened straight from disk (file://), links are left alone so they still work.
+(() => {
+  if (location.protocol === "file:") return;
+  const root = new URL(".", document.currentScript.src).href;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("a[href]").forEach((link) => {
+      const url = new URL(link.href);
+      if (url.href.startsWith(root) && url.pathname.endsWith("/index.html")) {
+        url.pathname = url.pathname.slice(0, -"index.html".length);
+        link.href = url.href;
+      }
+    });
+  });
+})();
+
 // GoatCounter analytics
 (() => {
   const counter = document.createElement("script");
