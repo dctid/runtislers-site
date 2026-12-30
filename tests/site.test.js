@@ -86,3 +86,82 @@ test("the live site keeps clean links", () => {
   const base = "https://runtislers.com/";
   assert.strictEqual(linkAfterHeader(base, base + "header.js"), base + "zeus/");
 });
+
+test("header.js loads the photo viewer", () => {
+  const added = [];
+  const script = {
+    src: "https://runtislers.com/header.js",
+    insertAdjacentHTML() {},
+    previousElementSibling: { querySelectorAll: () => [] },
+  };
+  vm.runInNewContext(read("header.js"), {
+    URL,
+    location: new URL("https://runtislers.com/"),
+    document: {
+      currentScript: script,
+      createElement: () => ({ dataset: {} }),
+      head: { appendChild: (el) => added.push(el.src) },
+    },
+  });
+  assert.ok(added.includes("https://runtislers.com/lightbox.js"));
+});
+
+// Run lightbox.js against a stand-in page holding one photo
+function lightbox({ linked }) {
+  const element = (extra) => ({
+    on: {},
+    addEventListener(event, fn) { this.on[event] = fn; },
+    ...extra,
+  });
+  const link = linked ? element() : null;
+  const photo = element({
+    src: "zeus.jpg", alt: "Zeus", closest: () => link, setAttribute() {},
+  });
+  const large = {};
+  const dialog = element({
+    open: false,
+    querySelector: () => large,
+    showModal() { this.open = true; },
+    close() { this.open = false; },
+  });
+  vm.runInNewContext(read("lightbox.js"), {
+    document: {
+      readyState: "complete",
+      querySelectorAll: () => [photo],
+      createElement: () => dialog,
+      body: { appendChild() {} },
+    },
+  });
+  return { photo, link, large, dialog };
+}
+
+const press = (extra) => {
+  const event = { prevented: false, preventDefault() { this.prevented = true; }, ...extra };
+  return event;
+};
+
+for (const linked of [true, false]) {
+  test(`clicking a ${linked ? "linked" : "plain"} photo opens it, clicking again closes it`, () => {
+    const { photo, link, large, dialog } = lightbox({ linked });
+    const click = press();
+    (link || photo).on.click(click);
+    assert.ok(dialog.open && click.prevented);
+    assert.strictEqual(large.src, "zeus.jpg");
+    assert.strictEqual(large.alt, "Zeus");
+    dialog.on.click();
+    assert.ok(!dialog.open);
+  });
+}
+
+test("Enter opens a plain photo from the keyboard", () => {
+  const { photo, dialog } = lightbox({ linked: false });
+  photo.on.keydown(press({ key: "Enter" }));
+  assert.ok(dialog.open);
+});
+
+test("Ctrl-click still follows a photo's link", () => {
+  const { link, dialog } = lightbox({ linked: true });
+  const click = press({ ctrlKey: true });
+  link.on.click(click);
+  assert.ok(!dialog.open && !click.prevented);
+});

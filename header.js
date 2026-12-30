@@ -43,6 +43,13 @@
   });
 })();
 
+// Click-to-enlarge photos
+(() => {
+  const viewer = document.createElement("script");
+  viewer.src = new URL("lightbox.js", document.currentScript.src).href;
+  document.head.appendChild(viewer);
+})();
+
 // GoatCounter analytics
 (() => {
   const counter = document.createElement("script");
