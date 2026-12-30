@@ -19,6 +19,7 @@ The tracking code is at the bottom of `header.js`, so any page that loads the he
     zeus/
     henley/
     dear-deer-friends/      Deer photo gallery
+    pack-pals/              Dog friends photo gallery
     portmenage-a-trois/     Word entry
     portorgy/               Word entry
     sitemap.xml, robots.txt For search engines

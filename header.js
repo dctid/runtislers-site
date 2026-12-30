@@ -11,6 +11,7 @@
         <a href="${root}zeus/">Zeus</a>
         <a href="${root}henley/">Henley</a>
         <a href="${root}dear-deer-friends/">Dear Deer Friends</a>
+        <a href="${root}pack-pals/">Pack Pals</a>
       </nav>
     </header>
   `);

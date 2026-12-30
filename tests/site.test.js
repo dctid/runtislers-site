@@ -9,6 +9,7 @@ const { pathToFileURL } = require("url");
 const root = path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const pages = ["index.html", "dear-deer-friends/index.html",
+  "pack-pals/index.html",
   "portmenage-a-trois/index.html", "portorgy/index.html"];
 const address = (page) => "https://runtislers.com/" + page.replace("index.html", "");
 
