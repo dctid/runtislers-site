@@ -13,7 +13,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - run: node --test
       - name: Collect the site files
         run: rsync -a --exclude '.*' --exclude tests --exclude README.md --exclude _site ./ _site/
