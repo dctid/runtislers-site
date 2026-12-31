@@ -21,7 +21,7 @@ The tracking code is at the bottom of `header.js`, so any page that loads the he
     dear-deer-friends/      Deer photo gallery
     pack-pals/              Dog friends photo gallery
     memes/                  Shenantislers meme gallery
-    in-loco-zeusentis/      Word entry
+    in-loco-pupentis/      Word entry
     shenantislers/          Word entry
     portmenage-a-trois/     Word entry
     portorgy/               Word entry
