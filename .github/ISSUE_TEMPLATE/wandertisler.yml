@@ -20,4 +20,4 @@ body:
     id: photos
     attributes:
       label: Photos
-      description: Tap here, then use the attach button to add pictures. Wait for uploads to finish.
+      description: Tap here, then use the attach button to add pictures or short videos (10 MB max each). Wait for uploads to finish.
