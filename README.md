@@ -20,6 +20,7 @@ The tracking code is at the bottom of `header.js`, so any page that loads the he
     henley/
     dear-deer-friends/      Deer photo gallery
     pack-pals/              Dog friends photo gallery
+    copious-critters/       Other animals photo gallery
     memes/                  Shenantislers meme gallery
     in-loco-pupentis/      Word entry
     shenantislers/          Word entry
