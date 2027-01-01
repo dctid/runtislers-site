@@ -1,6 +1,12 @@
-// Turns "New Belle Isle adventure" issues into pages inside _site/
+// Turns story issues into pages inside _site/
 const fs = require("fs");
 const { execFileSync } = require("child_process");
+
+// The date heading in each story form says which page the story belongs to
+const SECTIONS = {
+  adventure: { dir: "belleisleadventures", name: "#BelleIsleAdventures" },
+  wander: { dir: "wandertislers", name: "Wandertislers" },
+};
 
 const TRUSTED = ["OWNER", "MEMBER", "COLLABORATOR"];
 const PHOTO = /https:\/\/(?:github\.com\/user-attachments\/assets|user-images\.githubusercontent\.com)\/[^\s"')>]+/g;
@@ -9,18 +15,18 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">"
 function parse(issue) {
   if (issue.pull_request || !TRUSTED.includes(issue.author_association)) return null;
   const body = (issue.body || "").replace(/\r/g, "");
-  const m = body.match(/^### Date of the adventure\n+(.+?)\n+### Story\n+([\s\S]*?)(?:\n+### Photos\n+([\s\S]*))?$/);
+  const m = body.match(/^### Date of the (adventure|wander)\n+(.+?)\n+### Story\n+([\s\S]*?)(?:\n+### Photos\n+([\s\S]*))?$/);
   if (!m) return null;
-  const date = m[1].trim();
+  const date = m[2].trim();
   const when = new Date(date + "T12:00:00Z");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(when) || when.toISOString().slice(0, 10) !== date) {
     console.log(`::warning::Story #${issue.number} skipped: date must be YYYY-MM-DD`);
     return null;
   }
   return {
-    id: issue.number, title: issue.title, date,
+    id: issue.number, title: issue.title, date, section: m[1],
     nice: when.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" }),
-    text: m[2].trim(), photos: (m[3] || "").match(PHOTO) || [],
+    text: m[3].trim(), photos: (m[4] || "").match(PHOTO) || [],
   };
 }
 
@@ -46,7 +52,8 @@ async function savePhotos(story, dir) {
 }
 
 function storyPage(s, photos) {
-  const url = `https://runtislers.com/belleisleadventures/${s.id}/`;
+  const section = SECTIONS[s.section];
+  const url = `https://runtislers.com/${section.dir}/${s.id}/`;
   const title = esc(s.title), summary = esc(s.text.replace(/\s+/g, " ").slice(0, 150));
   const image = photos[0] ? url + photos[0] : "https://runtislers.com/runtislers.png";
   return `<!doctype html>
@@ -54,7 +61,7 @@ function storyPage(s, photos) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${title} — #BelleIsleAdventures</title>
+  <title>${title} — ${section.name}</title>
   <meta name="description" content="${summary}">
   <meta property="og:type" content="article">
   <meta property="og:title" content="${title}">
@@ -80,16 +87,16 @@ ${photos.map((p, i) => `      <figure><img src="${p}" alt="${title}, photo ${i +
       <a href="sms:?&amp;body=${encodeURIComponent(s.title + " " + url)}">Text this story</a>
       <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}">Post to Facebook</a>
       <a href="https://www.threads.net/intent/post?text=${encodeURIComponent(s.title + " " + url)}">Threads</a>
-<a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(s.title + " " + url)}">X</a>
-<a href="https://bsky.app/intent/compose?text=${encodeURIComponent(s.title + " " + url)}">Bluesky</a>
-<a href="https://wa.me/?text=${encodeURIComponent(s.title + " " + url)}">WhatsApp</a>
-<a href="mailto:?subject=${encodeURIComponent(s.title)}&amp;body=${encodeURIComponent(url)}">Email</a>
-<button type="button" data-share="photos" hidden>Share photos</button>
+      <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(s.title + " " + url)}">X</a>
+      <a href="https://bsky.app/intent/compose?text=${encodeURIComponent(s.title + " " + url)}">Bluesky</a>
+      <a href="https://wa.me/?text=${encodeURIComponent(s.title + " " + url)}">WhatsApp</a>
+      <a href="mailto:?subject=${encodeURIComponent(s.title)}&amp;body=${encodeURIComponent(url)}">Email</a>
+      <button type="button" data-share="photos" hidden>Share photos</button>
       <button type="button" data-share="copy">Copy link</button>
     </p>
     <p><a href="../">All adventures</a></p>
   </main>
-  <script src="../share.js"></script>
+  <script src="../../belleisleadventures/share.js"></script>
 </body>
 </html>
 `;
@@ -105,19 +112,22 @@ async function main() {
     issues.push(...batch);
     if (batch.length < 100) break;
   }
-  const items = [];
-  for (const s of issues.map(parse).filter(Boolean).sort(newestFirst)) {
-    const dir = `_site/belleisleadventures/${s.id}`;
-    fs.mkdirSync(dir, { recursive: true });
-    const photos = await savePhotos(s, dir);
-    fs.writeFileSync(`${dir}/index.html`, storyPage(s, photos));
-    const thumb = photos[0] ? `<img src="${s.id}/${photos[0]}" alt="" loading="lazy">` : "";
-    items.push(`<article class="adventure"><a href="${s.id}/">${thumb}<h2>${esc(s.title)}</h2></a><p class="plural">${s.nice}</p></article>`);
-  }
-  if (items.length) {
-    const file = "_site/belleisleadventures/index.html";
-    const html = fs.readFileSync(file, "utf8");
-    fs.writeFileSync(file, html.replace(/<!-- stories -->[\s\S]*<!-- \/stories -->/, () => items.join("\n")));
+  const stories = issues.map(parse).filter(Boolean).sort(newestFirst);
+  for (const [key, section] of Object.entries(SECTIONS)) {
+    const items = [];
+    for (const s of stories.filter((story) => story.section === key)) {
+      const dir = `_site/${section.dir}/${s.id}`;
+      fs.mkdirSync(dir, { recursive: true });
+      const photos = await savePhotos(s, dir);
+      fs.writeFileSync(`${dir}/index.html`, storyPage(s, photos));
+      const thumb = photos[0] ? `<img src="${s.id}/${photos[0]}" alt="" loading="lazy">` : "";
+      items.push(`<article class="adventure"><a href="${s.id}/">${thumb}<h2>${esc(s.title)}</h2></a><p class="plural">${s.nice}</p></article>`);
+    }
+    if (items.length) {
+      const file = `_site/${section.dir}/index.html`;
+      const html = fs.readFileSync(file, "utf8");
+      fs.writeFileSync(file, html.replace(/<!-- stories -->[\s\S]*<!-- \/stories -->/, () => items.join("\n")));
+    }
   }
 }
 
