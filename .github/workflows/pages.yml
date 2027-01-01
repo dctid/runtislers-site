@@ -24,6 +24,8 @@ jobs:
       - run: node --test
       - name: Collect the site files
         run: rsync -a --exclude '.*' --exclude tests --exclude scripts --exclude README.md --exclude _site ./ _site/
+      - name: Install the photo tool
+        run: sudo apt-get update && sudo apt-get install -y imagemagick libheif1
       - name: Build the adventure stories
         run: node scripts/build-adventures.js
         env:
