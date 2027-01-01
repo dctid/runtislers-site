@@ -89,6 +89,17 @@ test("the live site keeps clean links", () => {
   assert.strictEqual(linkAfterHeader(base, base + "header.js"), base + "zeus/");
 });
 
+test("header keeps the three dogs on top and the rest under Et Cetera-tislers", () => {
+  const source = read("header.js");
+  const [top, rest] = source.split('<details class="nav-more">');
+  for (const page of ["red-and-goldie", "zeus", "henley"]) {
+    assert.ok(top.includes(`\${root}${page}/`), page);
+  }
+  for (const page of ["dear-deer-friends", "pack-pals", "copious-critters", "memes"]) {
+    assert.ok(rest.includes(`\${root}${page}/`), page);
+  }
+});
+
 test("header.js loads the photo viewer", () => {
   const added = [];
   const script = {

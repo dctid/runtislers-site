@@ -10,13 +10,29 @@
         <a href="${root}red-and-goldie/">Red &amp; Goldie</a>
         <a href="${root}zeus/">Zeus</a>
         <a href="${root}henley/">Henley</a>
-        <a href="${root}dear-deer-friends/">Dear Deer Friends</a>
-        <a href="${root}pack-pals/">Pack Pals</a>
-        <a href="${root}copious-critters/">Copious Critters</a>
-        <a href="${root}memes/">Shenantislers</a>
+        <details class="nav-more">
+          <summary>Et Cetera-tislers</summary>
+          <div class="nav-menu">
+            <a href="${root}dear-deer-friends/">Dear Deer Friends</a>
+            <a href="${root}pack-pals/">Pack Pals</a>
+            <a href="${root}copious-critters/">Copious Critters</a>
+            <a href="${root}memes/">Shenantislers</a>
+          </div>
+        </details>
       </nav>
     </header>
   `);
+
+  // Close the "More" menu on a click elsewhere or Esc
+  const menu = script.previousElementSibling.querySelector?.(".nav-more");
+  if (menu) {
+    document.addEventListener("click", (event) => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") menu.open = false;
+    });
+  }
 
   // Highlight the link for the current page
   const clean = (url) => url.split(/[?#]/)[0].replace(/index\.html$/, "");
