@@ -8,8 +8,8 @@ const { pathToFileURL } = require("url");
 
 const root = path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
-const pages = ["index.html", "belleisleadventures/index.html", "dear-deer-friends/index.html",
-  "pack-pals/index.html",
+const pages = ["index.html", "belleisleadventures/index.html", "wandertislers/index.html", "dear-deer-friends/index.html",
+"pack-pals/index.html",
   "copious-critters/index.html",
   "shenantislers/index.html", "memes/index.html",
   "in-loco-pupentis/index.html",
