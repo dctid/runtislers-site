@@ -17,6 +17,7 @@
             <a href="${root}pack-pals/">Pack Pals</a>
             <a href="${root}copious-critters/">Copious Critters</a>
             <a href="${root}memes/">Shenantislers</a>
+            <a href="${root}belleisleadventures/">#BelleIsleAdventures</a>
           </div>
         </details>
       </nav>
