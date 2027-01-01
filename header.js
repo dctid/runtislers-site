@@ -18,6 +18,7 @@
             <a href="${root}copious-critters/">Copious Critters</a>
             <a href="${root}memes/">Shenantislers</a>
             <a href="${root}belleisleadventures/">#BelleIsleAdventures</a>
+            <a href="${root}wandertislers/">Wandertislers</a>
           </div>
         </details>
       </nav>
