@@ -8,7 +8,7 @@ const { pathToFileURL } = require("url");
 
 const root = path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
-const pages = ["index.html", "dear-deer-friends/index.html",
+const pages = ["index.html", "belleisleadventures/index.html", "dear-deer-friends/index.html",
   "pack-pals/index.html",
   "copious-critters/index.html",
   "shenantislers/index.html", "memes/index.html",
@@ -177,4 +177,14 @@ test("Ctrl-click still follows a photo's link", () => {
   const click = press({ ctrlKey: true });
   link.on.click(click);
   assert.ok(!dialog.open && !click.prevented);
+});
+test("adventures: trusted authors only, newest adventure date first", () => {
+const { parse, newestFirst, storyPage } = require("../scripts/build-adventures.js");
+const issue = (number, date, who = "OWNER") => ({ number, title: "<b>Walk</b>", author_association: who,
+body: `### Date of the adventure\n\n${date}\n\n### Story\n\nHello\n\n### Photos\n\n_No response_` });
+const list = [issue(1, "2026-08-01"), issue(2, "2025-01-01"), issue(3, "2026-12-01")].map(parse).sort(newestFirst);
+assert.deepStrictEqual(list.map((s) => s.id), [3, 1, 2]);
+assert.strictEqual(parse(issue(4, "2026-01-01", "NONE")), null);
+assert.strictEqual(parse(issue(5, "2026-02-31")), null);
+assert.ok(!storyPage(list[0], []).includes("<b>"));
 });
