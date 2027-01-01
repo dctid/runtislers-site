@@ -35,16 +35,24 @@ const newestFirst = (a, b) => b.date.localeCompare(a.date) || b.id - a.id;
 async function savePhotos(story, dir) {
   const saved = [];
   for (const [i, url] of story.photos.entries()) {
-    const raw = `${dir}/raw`, name = `photo-${i + 1}.jpg`;
+    const raw = `${dir}/raw`;
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(res.status);
       fs.writeFileSync(raw, Buffer.from(await res.arrayBuffer()));
-      // Rotate upright, shrink, and remove hidden data such as GPS location
-      execFileSync("convert", [`${raw}[0]`, "-auto-orient", "-resize", "1600x1600>", "-strip", `${dir}/${name}`]);
+      const video = (res.headers?.get("content-type") || "").startsWith("video/");
+      const name = video ? `video-${i + 1}.mp4` : `photo-${i + 1}.jpg`;
+      // Both paths shrink the file and remove hidden data such as GPS location
+      if (video) {
+        execFileSync("ffmpeg", ["-v", "error", "-y", "-i", raw, "-map", "0:v:0", "-map", "0:a:0?",
+          "-map_metadata", "-1", "-vf", "scale='min(1280,iw)':'min(1280,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2",
+          "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", `${dir}/${name}`]);
+      } else {
+        execFileSync("convert", [`${raw}[0]`, "-auto-orient", "-resize", "1600x1600>", "-strip", `${dir}/${name}`]);
+      }
       saved.push(name);
     } catch (e) {
-      console.log(`::warning::Story #${story.id}: photo ${i + 1} skipped (${e.message})`);
+      console.log(`::warning::Story #${story.id}: attachment ${i + 1} skipped (${e.message})`);
     }
     fs.rmSync(raw, { force: true });
   }
@@ -55,7 +63,8 @@ function storyPage(s, photos) {
   const section = SECTIONS[s.section];
   const url = `https://runtislers.com/${section.dir}/${s.id}/`;
   const title = esc(s.title), summary = esc(s.text.replace(/\s+/g, " ").slice(0, 150));
-  const image = photos[0] ? url + photos[0] : "https://runtislers.com/runtislers.png";
+  const cover = photos.find((p) => p.endsWith(".jpg"));
+  const image = cover ? url + cover : "https://runtislers.com/runtislers.png";
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -80,7 +89,9 @@ function storyPage(s, photos) {
     <p class="plural">${s.nice}</p>
 ${s.text.split(/\n{2,}/).map((p) => `    <p class="word-history story-text">${esc(p)}</p>`).join("\n")}
     <div class="gallery">
-${photos.map((p, i) => `      <figure><img src="${p}" alt="${title}, photo ${i + 1}"></figure>`).join("\n")}
+${photos.map((p, i) => p.endsWith(".mp4")
+  ? `      <figure><video src="${p}" controls playsinline preload="metadata" style="display:block;width:100%;height:auto"></video></figure>`
+  : `      <figure><img src="${p}" alt="${title}, photo ${i + 1}"></figure>`).join("\n")}
     </div>
     <p class="share" data-url="${url}" data-title="${title}">
       <button type="button" data-share="native" hidden>Share</button>
@@ -120,7 +131,8 @@ async function main() {
       fs.mkdirSync(dir, { recursive: true });
       const photos = await savePhotos(s, dir);
       fs.writeFileSync(`${dir}/index.html`, storyPage(s, photos));
-      const thumb = photos[0] ? `<img src="${s.id}/${photos[0]}" alt="" loading="lazy">` : "";
+      const cover = photos.find((p) => p.endsWith(".jpg"));
+      const thumb = cover ? `<img src="${s.id}/${cover}" alt="" loading="lazy">` : "";
       items.push(`<article class="adventure"><a href="${s.id}/">${thumb}<h2>${esc(s.title)}</h2></a><p class="plural">${s.nice}</p></article>`);
     }
     if (items.length) {
