@@ -1,0 +1,23 @@
+name: New Wandertislers adventure
+description: Publish a story with photos to runtislers.com/wandertislers
+title: "Adventure title here"
+body:
+  - type: input
+    id: date
+    attributes:
+      label: Date of the wander
+      description: When it happened, as YYYY-MM-DD
+      placeholder: "2026-07-04"
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: Story
+    validations:
+      required: true
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: Tap here, then use the attach button to add pictures. Wait for uploads to finish.
