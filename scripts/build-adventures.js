@@ -79,6 +79,12 @@ ${photos.map((p, i) => `      <figure><img src="${p}" alt="${title}, photo ${i +
       <button type="button" data-share="native" hidden>Share</button>
       <a href="sms:?&amp;body=${encodeURIComponent(s.title + " " + url)}">Text this story</a>
       <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}">Post to Facebook</a>
+      <a href="https://www.threads.net/intent/post?text=${encodeURIComponent(s.title + " " + url)}">Threads</a>
+<a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(s.title + " " + url)}">X</a>
+<a href="https://bsky.app/intent/compose?text=${encodeURIComponent(s.title + " " + url)}">Bluesky</a>
+<a href="https://wa.me/?text=${encodeURIComponent(s.title + " " + url)}">WhatsApp</a>
+<a href="mailto:?subject=${encodeURIComponent(s.title)}&amp;body=${encodeURIComponent(url)}">Email</a>
+<button type="button" data-share="photos" hidden>Share photos</button>
       <button type="button" data-share="copy">Copy link</button>
     </p>
     <p><a href="../">All adventures</a></p>
