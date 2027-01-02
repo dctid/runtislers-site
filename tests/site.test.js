@@ -188,3 +188,25 @@ assert.strictEqual(parse(issue(4, "2026-01-01", "NONE")), null);
 assert.strictEqual(parse(issue(5, "2026-02-31")), null);
 assert.ok(!storyPage(list[0], []).includes("<b>"));
 });
+
+test("the add link stays hidden until a device is switched on with #add", () => {
+  const saved = {};
+  const show = (hash) => {
+    const link = { hidden: true };
+    vm.runInNewContext(read("add-button.js"), {
+      location: { hash },
+      localStorage: {
+        getItem: (k) => saved[k] ?? null,
+        setItem: (k, v) => { saved[k] = v; },
+        removeItem: (k) => { delete saved[k]; },
+      },
+      document: { querySelector: () => link },
+      window: { addEventListener() {} },
+    });
+    return !link.hidden;
+  };
+  assert.strictEqual(show(""), false);
+  assert.strictEqual(show("#add"), true);
+  assert.strictEqual(show(""), true);
+  assert.strictEqual(show("#hide"), false);
+});
